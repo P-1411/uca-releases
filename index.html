@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download The Ultimate Science App</title>
+<meta name="description" content="Download The Ultimate Science App for Android and Windows. Senior high school Chemistry and Physics that works without internet.">
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --bg:#f4f6fb; --card:#ffffff; --accent:#4338ca; --accent-ink:#ffffff; --note:#fef3c7; --note-ink:#78350f; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8ecf5; --muted:#a3adc2; --line:#2a3552; --bg:#0c1325; --card:#131c33; --accent:#818cf8; --accent-ink:#0c1325; --note:#3a2f10; --note-ink:#fde68a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+  header { padding:36px 16px 8px; max-width:760px; margin:0 auto; }
+  h1 { font-size:clamp(1.7rem, 5vw, 2.3rem); line-height:1.15; margin:0 0 .35em; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--muted); max-width:52ch; }
+  main { max-width:760px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  .grid { display:grid; gap:16px; grid-template-columns:1fr; }
+  @media (min-width:700px) { .grid { grid-template-columns:1fr 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+  .card h2 { margin:0; font-size:1.2rem; }
+  .meta { color:var(--muted); font-size:.92rem; min-height:1.4em; }
+  a.btn { display:block; text-align:center; text-decoration:none; font-weight:700; background:var(--accent); color:var(--accent-ink); padding:.8em 1em; border-radius:12px; margin-top:auto; }
+  a.btn:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  a.btn[aria-disabled="true"] { opacity:.55; pointer-events:none; }
+  details { border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:.6em 0 0; padding-left:1.25em; color:var(--muted); font-size:.95rem; }
+  li { margin:.3em 0; }
+  code { font:.82rem ui-monospace, monospace; word-break:break-all; }
+  .note { background:var(--note); color:var(--note-ink); border-radius:12px; padding:14px 16px; font-size:.95rem; }
+  footer { max-width:760px; margin:0 auto; padding:8px 16px 40px; color:var(--muted); font-size:.9rem; }
+  footer a { color:inherit; }
+  @media (prefers-reduced-motion: no-preference) { a.btn { transition:transform .12s; } a.btn:active { transform:scale(.98); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Ultimate Science App</h1>
+  <p>Senior high school Chemistry and Physics, with notes, practice, labs and WASSCE-style questions. It works without internet.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card" aria-labelledby="a">
+      <h2 id="a">Android phone or tablet</h2>
+      <div class="meta" id="android-meta">Checking the latest version…</div>
+      <a class="btn" id="android-btn" href="https://github.com/P-1411/uca-releases/releases" aria-disabled="true">Download for Android</a>
+      <details>
+        <summary>How to install</summary>
+        <ol>
+          <li>Tap the button. Your phone downloads a file ending in <b>.apk</b>.</li>
+          <li>Open the downloaded file. If Android asks, allow your browser to install apps from this source, then go back and tap Install.</li>
+          <li>If Google Play Protect warns that the app is from an unknown developer, choose <b>Install anyway</b>. The app is checked and signed by its publisher, A3 Educational Consult.</li>
+          <li>Open the app and enter your activation code. Later versions tell you when an update is ready.</li>
+        </ol>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="w">
+      <h2 id="w">Windows laptop or computer</h2>
+      <div class="meta" id="windows-meta">Checking the latest version…</div>
+      <a class="btn" id="windows-btn" href="https://github.com/P-1411/uca-releases/releases" aria-disabled="true">Download for Windows</a>
+      <details>
+        <summary>How to install</summary>
+        <ol>
+          <li>Tap or click the button and wait for the download to finish. It is a large file.</li>
+          <li>Open the file. If Windows shows a blue “Windows protected your PC” box, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>When it finishes, open The Ultimate Science App and enter your activation code.</li>
+          <li>After this, the app updates itself whenever the computer is online.</li>
+        </ol>
+      </details>
+    </section>
+  </div>
+  <div class="note">Only download from this page. A copy from anywhere else may have been changed. If you want to check your download, the <b>fingerprint</b> shown under each button must match the one you get from your file.</div>
+</main>
+<footer>
+  Need an activation code or help? <a href="https://wa.me/233249794270">Message the publisher on WhatsApp</a>. <a href="https://github.com/P-1411/uca-releases/releases">All versions</a>.
+</footer>
+<script>
+const RAW = 'https://raw.githubusercontent.com/P-1411/uca-releases/main/';
+const mb = (n) => n ? (n / 1048576).toFixed(0) + ' MB' : '';
+const SAFE = /^https:\/\/github\.com\/P-1411\/uca-releases\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
+function show(id, label, info) {
+  const meta = document.getElementById(id + '-meta'), btn = document.getElementById(id + '-btn');
+  if (!info || !SAFE.test(String(info.url))) { meta.textContent = 'Could not check the latest version. Use All versions below.'; return; }
+  meta.replaceChildren(document.createTextNode(label + (info.size ? ' · ' + mb(info.size) : '')));
+  if (info.sha256) { const c = document.createElement('div'); c.append('Fingerprint (SHA-256): '); const k = document.createElement('code'); k.textContent = info.sha256; c.append(k); meta.append(c); }
+  btn.href = info.url; btn.removeAttribute('aria-disabled');
+}
+fetch(RAW + 'android.json', { cache: 'no-store' }).then(r => r.json()).then(j => show('android', 'Version ' + j.build, j)).catch(() => show('android', '', null));
+fetch(RAW + 'windows.json', { cache: 'no-store' }).then(r => r.json()).then(j => show('windows', 'Version ' + j.version, j)).catch(() => show('windows', '', null));
+</script>
+</body>
+</html>
