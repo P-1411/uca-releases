@@ -1003,7 +1003,18 @@
 
   <footer>
     <div class="footer-inner">
-      <span>Published by A3 Educational Consult · Need an activation code or help?</span>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#fff;padding:4px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.28);">
+          <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+            <path d="M12 24 A22 22 0 0 1 36 10" fill="none" stroke="#e91e8c" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M10 38 A22 22 0 0 1 11 27" fill="none" stroke="#7b2d8e" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M51 39 A22 22 0 0 1 14 42" fill="none" stroke="#00aeef" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M16 42 L26 22 H31 L34 42 H29 L28.2 37 H21.8 L19.5 42 Z M23.3 33 H27.7 L27 27 Z" fill="#82821e"/>
+            <path d="M35 20 H53 V26 L44 30 H52 C54 34 53 41 48 42 H33 L35 37 H46 L46.5 34 H36 L42 26 H34 Z" fill="#82821e"/>
+          </svg>
+        </span>
+        <span>© 2026 A3 Educational Consult · Need an activation code or help?</span>
+      </div>
       <div class="footer-actions">
         <a class="wa-link" href="https://wa.me/233249794270">Message the publisher on WhatsApp</a>
         <a class="all-link" href="https://github.com/P-1411/uca-releases/releases">All versions</a>
@@ -1116,6 +1127,43 @@ fetch(RAW + 'windows.json', { cache: 'no-store' })
     if (card) card.classList.add('is-recommended');
     if (kicker) kicker.textContent = 'Recommended for this device · Windows 10 & 11 Setup (.exe)';
   }
+
+  // Anonymous visitor and download click counters (sent silently to the existing Cloudflare Worker)
+  const STATS_URL = 'https://uca-inbox.lordevans39.workers.dev/dl/hit';
+  function trackHit(eventName, extra) {
+    try {
+      const body = JSON.stringify(Object.assign({ event: eventName }, extra || {}));
+      if (navigator.sendBeacon) {
+        const sent = navigator.sendBeacon(STATS_URL, new Blob([body], { type: 'text/plain' }));
+        if (sent) return;
+      }
+      fetch(STATS_URL, {
+        method: 'POST',
+        body,
+        keepalive: true,
+        headers: { 'content-type': 'text/plain' },
+      }).catch(() => {});
+    } catch { /* never block downloads */ }
+  }
+
+  try {
+    const isBot = /bot|crawler|spider|headless/i.test(ua);
+    if (!isBot && sessionStorage.getItem('uca-dl-visited') !== '1') {
+      sessionStorage.setItem('uca-dl-visited', '1');
+      const isUnique = localStorage.getItem('uca-dl-seen') !== '1';
+      localStorage.setItem('uca-dl-seen', '1');
+      trackHit('visit', { unique: isUnique });
+    }
+  } catch { /* ignore storage errors */ }
+
+  ['android', 'windows'].forEach((platform) => {
+    const btn = document.getElementById(platform + '-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      trackHit(platform);
+    });
+  });
 })();
 </script>
 </body>
