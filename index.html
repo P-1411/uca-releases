@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download The Ultimate Science App</title>
-<meta name="description" content="Download The Ultimate Science App for Android and Windows. Senior high school Science that works without internet.">
+<meta name="description" content="Download The Ultimate Science App for Android and Windows. Senior high school Chemistry, Physics, and Biology that works without internet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -361,6 +361,16 @@
   .wave-shift {
     animation: waveDrift 4.6s ease-in-out infinite;
   }
+  .bio-cell-pulse {
+    transform-box: view-box;
+    transform-origin: 122px 114px;
+    animation: corePulse 4.8s ease-in-out infinite;
+  }
+  .bio-helix-float {
+    transform-box: view-box;
+    transform-origin: 256px 114px;
+    animation: helixSway 5.2s ease-in-out infinite;
+  }
   @keyframes spinSlow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -384,6 +394,10 @@
   @keyframes waveDrift {
     0%, 100% { transform: translateX(0px); opacity: 0.82; }
     50% { transform: translateX(-14px); opacity: 1; }
+  }
+  @keyframes helixSway {
+    0%, 100% { transform: translateY(0px) scaleY(0.98); opacity: 0.88; }
+    50% { transform: translateY(-5px) scaleY(1.02); opacity: 1; }
   }
 
   /* Download section */
@@ -764,7 +778,9 @@
     .float-particle,
     .float-particle-b,
     .pendulum-swing,
-    .wave-shift {
+    .wave-shift,
+    .bio-cell-pulse,
+    .bio-helix-float {
       animation: none !important;
     }
     a.btn, .hero-cta-primary, .hero-cta-secondary, .dl-card, .nav-cta {
@@ -794,26 +810,27 @@
       <div>
         <p class="hero-kicker">A3 Educational Consult · Senior High School Science</p>
         <h1 id="hero-title">Master Science <span class="gold-word">Without Internet</span></h1>
-        <p class="hero-lead">Interactive virtual labs, 3D molecular models, complete topic notes, and WASSCE-style practice questions built into one fast offline app for your phone or Windows computer.</p>
+        <p class="hero-lead">Master Chemistry, Physics, and Biology offline—with interactive virtual labs, 3D molecular models, cellular &amp; organism studies, complete topic notes, and WASSCE-style practice on your phone or Windows computer.</p>
         <div class="hero-actions">
           <a class="hero-cta-primary" href="#downloads">Download the App</a>
           <a class="hero-cta-secondary" href="#verify">Verify Checksum</a>
         </div>
         <div class="hero-facts">
+          <span>Chemistry, Physics &amp; Biology</span>
+          <span aria-hidden="true">·</span>
           <span>Offline-ready</span>
           <span aria-hidden="true">·</span>
           <span>Android &amp; Windows</span>
-          <span aria-hidden="true">·</span>
-          <span>Auto-updates</span>
         </div>
       </div>
 
-      <aside class="lab-stage" aria-label="Interactive subject preview">
+      <aside class="lab-stage" aria-label="Interactive Science subject preview">
         <div class="lab-stage-head">
           <span class="lab-stage-label" id="stage-title">Chemistry Lab Preview</span>
-          <div class="lab-tabs" role="tablist" aria-label="Subject preview">
-            <button type="button" class="lab-tab" role="tab" id="tab-chem" aria-selected="true">Chemistry</button>
-            <button type="button" class="lab-tab" role="tab" id="tab-phys" aria-selected="false">Physics</button>
+          <div class="lab-tabs" role="tablist" aria-label="Science subject preview">
+            <button type="button" class="lab-tab" role="tab" id="tab-chem" aria-selected="true" aria-controls="svg-chem">Chemistry</button>
+            <button type="button" class="lab-tab" role="tab" id="tab-phys" aria-selected="false" aria-controls="svg-phys">Physics</button>
+            <button type="button" class="lab-tab" role="tab" id="tab-bio" aria-selected="false" aria-controls="svg-bio">Biology</button>
           </div>
         </div>
 
@@ -869,6 +886,59 @@
             <circle class="float-particle" cx="56" cy="96" r="3" fill="#38bdf8"/>
             <circle class="float-particle-b" cx="282" cy="92" r="3" fill="#facc15"/>
           </svg>
+
+          <!-- Biology animated eukaryotic cell & DNA double-helix SVG -->
+          <svg id="svg-bio" class="lab-svg" viewBox="0 0 340 228" role="img" aria-label="Animated eukaryotic cell organelles and DNA double helix" hidden>
+            <defs>
+              <radialGradient id="bioGlow" cx="40%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/>
+                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="122" cy="114" r="82" fill="url(#bioGlow)" opacity="0.34"/>
+            <!-- Eukaryotic cell body -->
+            <g class="bio-cell-pulse">
+              <ellipse cx="122" cy="114" rx="74" ry="62" fill="rgba(52, 211, 153, 0.08)" stroke="#34d399" stroke-width="2.2"/>
+              <ellipse cx="122" cy="114" rx="67" ry="55" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>
+              <!-- Nucleus & nucleolus -->
+              <circle cx="116" cy="112" r="24" fill="rgba(234, 179, 8, 0.14)" stroke="#facc15" stroke-width="2" stroke-dasharray="10 3"/>
+              <circle cx="116" cy="112" r="9" fill="#facc15" opacity="0.88"/>
+              <!-- Mitochondrion -->
+              <g transform="translate(154 84) rotate(28)">
+                <ellipse cx="0" cy="0" rx="16" ry="8" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.6"/>
+                <path d="M -11 0 Q -6 -4 -2 0 T 6 0 T 11 0" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+              </g>
+              <!-- Chloroplast / vacuole -->
+              <g transform="translate(88 148) rotate(-18)">
+                <ellipse cx="0" cy="0" rx="15" ry="7.5" fill="rgba(52, 211, 153, 0.18)" stroke="#34d399" stroke-width="1.5"/>
+                <line x1="-8" y1="-2" x2="8" y2="-2" stroke="#34d399" stroke-width="1.2"/>
+                <line x1="-8" y1="2" x2="8" y2="2" stroke="#34d399" stroke-width="1.2"/>
+              </g>
+              <circle cx="80" cy="84" r="3" fill="#38bdf8"/>
+              <circle cx="152" cy="144" r="3" fill="#facc15"/>
+            </g>
+            <!-- DNA double helix -->
+            <g class="bio-helix-float">
+              <path d="M 234 40 C 278 58, 278 90, 234 114 C 190 138, 190 170, 234 188" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M 278 40 C 234 58, 234 90, 278 114 C 322 138, 322 170, 278 188" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Base-pair rungs -->
+              <line x1="242" y1="54" x2="270" y2="54" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="248" y1="74" x2="264" y2="74" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="246" y1="94" x2="266" y2="94" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="234" y1="114" x2="278" y2="114" stroke="#f8fafc" stroke-opacity="0.6" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="214" y1="134" x2="298" y2="134" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="208" y1="154" x2="304" y2="154" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="218" y1="174" x2="294" y2="174" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="234" cy="40" r="3.5" fill="#34d399"/>
+              <circle cx="278" cy="40" r="3.5" fill="#38bdf8"/>
+              <circle cx="234" cy="188" r="3.5" fill="#34d399"/>
+              <circle cx="278" cy="188" r="3.5" fill="#38bdf8"/>
+            </g>
+            <circle class="float-particle" cx="38" cy="60" r="3" fill="#34d399"/>
+            <circle class="float-particle-b" cx="308" cy="72" r="2.8" fill="#facc15"/>
+            <circle class="float-particle" cx="192" cy="44" r="2.5" fill="#38bdf8"/>
+          </svg>
         </div>
 
         <div class="lab-caption">
@@ -900,7 +970,7 @@
           </div>
         </div>
 
-        <p class="dl-summary">Complete offline Science workspace built for Android phones and tablets, with built-in update alerts.</p>
+        <p class="dl-summary">Complete offline Science workspace—Chemistry, Physics, and Biology—built for Android phones and tablets, with built-in update alerts.</p>
 
         <div class="meta" id="android-meta">
           <span class="meta-line">Checking the latest version…</span>
@@ -944,7 +1014,7 @@
           </div>
         </div>
 
-        <p class="dl-summary">Full-screen desktop classroom and lab studio for laptops and PCs, with silent verified updates.</p>
+        <p class="dl-summary">Full-screen desktop Science studio covering Chemistry, Physics, and Biology for laptops and PCs, with silent verified updates.</p>
 
         <div class="meta" id="windows-meta">
           <span class="meta-line">Checking the latest version…</span>
@@ -977,16 +1047,16 @@
 
   <section id="features" class="highlights" aria-label="What students get inside the app">
     <div class="hl-item">
-      <h3><span class="hl-num">01.</span> Complete Offline Notes &amp; Formulas</h3>
-      <p>Study Senior High School Science anytime without mobile data—notes, laws, formulas, and worked examples stay stored on your device.</p>
+      <h3><span class="hl-num">01.</span> Complete Science Notes &amp; Formulas</h3>
+      <p>Study Senior High School Chemistry, Physics, and Biology anytime without mobile data—notes, laws, diagrams, and worked examples stay stored on your device.</p>
     </div>
     <div class="hl-item">
-      <h3><span class="hl-num">02.</span> Interactive Virtual Labs &amp; 3D Models</h3>
-      <p>Run titration benches, qualitative salt tests, organic reaction pathways, optics, circuits, and orbital simulations directly inside the app.</p>
+      <h3><span class="hl-num">02.</span> Virtual Labs, Models &amp; Living Systems</h3>
+      <p>Run titration benches, salt tests, organic pathways, optics, circuits, and orbital sims alongside Cell Biology, Ecology, and Human &amp; Plant Systems.</p>
     </div>
     <div class="hl-item">
       <h3><span class="hl-num">03.</span> WASSCE Practice &amp; Verified Updates</h3>
-      <p>Test yourself with timed WASSCE-style questions, instant explanations, and cryptographically signed updates whenever you connect online.</p>
+      <p>Test yourself across the Science syllabus with timed WASSCE-style questions, instant explanations, and cryptographically signed updates whenever you connect online.</p>
     </div>
   </section>
 
@@ -1087,32 +1157,58 @@ fetch(RAW + 'windows.json', { cache: 'no-store' })
   .then(j => show('windows', 'Version ' + j.version, j))
   .catch(() => show('windows', '', null));
 
-// Interactive Chemistry / Physics preview switcher in the hero lab stage
+// Interactive Chemistry / Physics / Biology preview switcher in the hero lab stage
 (function () {
   const tabChem = document.getElementById('tab-chem');
   const tabPhys = document.getElementById('tab-phys');
+  const tabBio = document.getElementById('tab-bio');
   const svgChem = document.getElementById('svg-chem');
   const svgPhys = document.getElementById('svg-phys');
+  const svgBio = document.getElementById('svg-bio');
   const title = document.getElementById('stage-title');
   const summary = document.getElementById('stage-summary');
-  if (!tabChem || !tabPhys || !svgChem || !svgPhys || !title || !summary) return;
+  if (!tabChem || !tabPhys || !tabBio || !svgChem || !svgPhys || !svgBio || !title || !summary) return;
+
+  const PREVIEWS = {
+    chem: {
+      title: 'Chemistry Lab Preview',
+      strong: 'Titration, Organic & 3D Molecules',
+      tail: ' · Interactive lab benches',
+    },
+    phys: {
+      title: 'Physics Lab Preview',
+      strong: 'Waves, Circuits, Optics & Mechanics',
+      tail: ' · Interactive lab benches',
+    },
+    bio: {
+      title: 'Biology Lab Preview',
+      strong: 'Cell Biology, Ecology & Living Systems',
+      tail: ' · Notes & WASSCE practice',
+    },
+  };
+
+  function toggleSvg(svg, show) {
+    if (show) svg.removeAttribute('hidden');
+    else svg.setAttribute('hidden', '');
+  }
 
   function setSubject(subj) {
-    const isChem = subj === 'chem';
-    tabChem.setAttribute('aria-selected', isChem ? 'true' : 'false');
-    tabPhys.setAttribute('aria-selected', isChem ? 'false' : 'true');
-    svgChem.hidden = !isChem;
-    svgPhys.hidden = isChem;
-    title.textContent = isChem ? 'Chemistry Lab Preview' : 'Physics Lab Preview';
+    const meta = PREVIEWS[subj] || PREVIEWS.chem;
+    tabChem.setAttribute('aria-selected', subj === 'chem' ? 'true' : 'false');
+    tabPhys.setAttribute('aria-selected', subj === 'phys' ? 'true' : 'false');
+    tabBio.setAttribute('aria-selected', subj === 'bio' ? 'true' : 'false');
+    toggleSvg(svgChem, subj === 'chem');
+    toggleSvg(svgPhys, subj === 'phys');
+    toggleSvg(svgBio, subj === 'bio');
+    title.textContent = meta.title;
     const strong = document.createElement('strong');
-    strong.textContent = isChem
-      ? 'Titration, Organic & 3D Molecules'
-      : 'Waves, Circuits, Optics & Mechanics';
-    summary.replaceChildren(strong, document.createTextNode(' · Interactive lab benches'));
+    strong.textContent = meta.strong;
+    summary.replaceChildren(strong, document.createTextNode(meta.tail));
   }
 
   tabChem.addEventListener('click', () => setSubject('chem'));
   tabPhys.addEventListener('click', () => setSubject('phys'));
+  tabBio.addEventListener('click', () => setSubject('bio'));
 
   // Highlight the matching platform card for the visitor's current device
   const ua = navigator.userAgent || '';
