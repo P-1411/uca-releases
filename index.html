@@ -798,7 +798,6 @@
       <a href="#downloads">Downloads</a>
       <a href="#features">What is inside</a>
       <a href="#verify">Verify file</a>
-      <a href="https://github.com/P-1411/uca-releases/releases">All versions</a>
     </nav>
     <a class="nav-cta" href="https://wa.me/233249794270" aria-label="WhatsApp support"><span class="cta-short">Support</span><span class="cta-long">WhatsApp support</span></a>
   </div>
@@ -976,7 +975,7 @@
           <span class="meta-line">Checking the latest version…</span>
         </div>
 
-        <a class="btn" id="android-btn" href="https://github.com/P-1411/uca-releases/releases" aria-disabled="true">
+        <a class="btn" id="android-btn" href="#downloads" aria-disabled="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -1020,7 +1019,7 @@
           <span class="meta-line">Checking the latest version…</span>
         </div>
 
-        <a class="btn" id="windows-btn" href="https://github.com/P-1411/uca-releases/releases" aria-disabled="true">
+        <a class="btn" id="windows-btn" href="#downloads" aria-disabled="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -1087,7 +1086,6 @@
       </div>
       <div class="footer-actions">
         <a class="wa-link" href="https://wa.me/233249794270">Message the publisher on WhatsApp</a>
-        <a class="all-link" href="https://github.com/P-1411/uca-releases/releases">All versions</a>
       </div>
     </div>
   </footer>
@@ -1103,7 +1101,7 @@ function show(id, label, info) {
   const btn = document.getElementById(id + '-btn');
   if (!info || !SAFE.test(String(info.url))) {
     const err = document.createElement('span');
-    err.textContent = 'Could not check the latest version. Use All versions below.';
+    err.textContent = 'The latest release information is temporarily unavailable. Please refresh this page and try again.';
     meta.replaceChildren(err);
     return;
   }
