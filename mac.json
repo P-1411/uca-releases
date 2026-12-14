@@ -1,0 +1,13 @@
+{
+  "version": "1.0.1",
+  "arm64": {
+    "url": "https://github.com/P-1411/uca-releases/releases/download/mac-v1.0.1/Ultimate-Science-App-Mac-1.0.1-arm64.dmg",
+    "sha256": "5f510a9688e15710cdd20d979bc8d164f1725b0dc6633d04dcd670c33b1c2ccc",
+    "size": 137458410
+  },
+  "x64": {
+    "url": "https://github.com/P-1411/uca-releases/releases/download/mac-v1.0.1/Ultimate-Science-App-Mac-1.0.1-x64.dmg",
+    "sha256": "4c176d54e26558d0c988176b5c21bcaceb2a952c69919670c0bcb30d41dac6ac",
+    "size": 143084697
+  }
+}
