@@ -3,1318 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080c16">
 <title>Download The Ultimate Science App</title>
-<meta name="description" content="Download The Ultimate Science App for Android, Windows and Mac. Senior high school Chemistry, Physics, and Biology that works without internet.">
+<meta name="description" content="Get The Ultimate Science App for Android, Windows and macOS. Explore Chemistry, Physics and Biology with powerful offline learning tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #070b17;
-    --bg-deep: #050811;
-    --surface: #0e1529;
-    --surface-raised: #131d36;
-    --ink: #f4f6fb;
-    --ink-soft: #cbd5e1;
-    --muted: #94a3b8;
-    --gold: #eab308;
-    --gold-bright: #facc15;
-    --gold-warm: #d97706;
-    --gold-ink: #090d16;
-    --gold-line: rgba(234, 179, 8, 0.34);
-    --gold-line-strong: rgba(250, 204, 21, 0.72);
-    --line: rgba(148, 163, 184, 0.16);
-    --cyan: #38bdf8;
-    --indigo: #818cf8;
-    --emerald: #34d399;
-    --radius-lg: 20px;
-    --radius-md: 12px;
-    --font-display: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(ellipse 80% 55% at 72% -10%, rgba(234, 179, 8, 0.14), transparent 62%),
-      radial-gradient(ellipse 65% 45% at 15% 15%, rgba(56, 189, 248, 0.10), transparent 60%),
-      linear-gradient(rgba(234, 179, 8, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(234, 179, 8, 0.035) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-    color: var(--ink);
-    font: 16px/1.6 var(--font-body);
-    letter-spacing: 0.01em;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: inherit; }
-  button { font-family: inherit; }
-
-  .wrap {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* 3-zone top bar */
-  .topbar {
-    border-bottom: 1px solid var(--line);
-    background: rgba(7, 11, 23, 0.84);
-    backdrop-filter: blur(12px);
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-  .topbar-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 62px;
-  }
-  .brand {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(0.96rem, 4.1vw, 1.08rem);
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .nav-links {
-    display: none;
-    align-items: center;
-    gap: 28px;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-  .nav-links a {
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-    padding: 6px 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.16s ease, border-color 0.16s ease;
-  }
-  .nav-links a:hover,
-  .nav-links a:focus-visible {
-    color: var(--gold-bright);
-    border-bottom-color: var(--gold);
-  }
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 13px;
-    min-height: 40px;
-    border-radius: 10px;
-    background: rgba(234, 179, 8, 0.14);
-    border: 1px solid var(--gold-line);
-    color: var(--gold-bright);
-    font-size: 0.84rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .nav-cta .cta-long { display: none; }
-  .nav-cta:hover,
-  .nav-cta:focus-visible {
-    background: rgba(234, 179, 8, 0.24);
-    border-color: var(--gold-line-strong);
-  }
-  @media (min-width: 520px) {
-    .nav-cta { padding: 9px 18px; font-size: 0.88rem; }
-    .nav-cta .cta-short { display: none; }
-    .nav-cta .cta-long { display: inline; }
-  }
-  @media (min-width: 780px) {
-    .topbar-inner { gap: 24px; min-height: 64px; }
-    .nav-links { display: flex; }
-  }
-
-  /* Hero section */
-  .hero {
-    padding: 44px 0 36px;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .hero { padding: 64px 0 44px; }
-    .hero-grid {
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
-    }
-  }
-  .hero-kicker {
-    margin: 0 0 14px;
-    color: var(--gold-bright);
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  h1 {
-    margin: 0 0 16px;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.25rem, 4.4vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-    color: var(--ink);
-  }
-  h1 .gold-word {
-    color: var(--gold-bright);
-  }
-  .hero-lead {
-    margin: 0 0 26px;
-    color: var(--ink-soft);
-    font-size: 1.06rem;
-    line-height: 1.65;
-    max-width: 54ch;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .hero-cta-primary,
-  .hero-cta-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 48px;
-    padding: 12px 24px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.98rem;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease;
-  }
-  .hero-cta-primary {
-    background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #d97706 100%);
-    color: var(--gold-ink);
-    box-shadow: 0 10px 26px -10px rgba(234, 179, 8, 0.65);
-  }
-  .hero-cta-primary:hover {
-    transform: translateY(-1px);
-  }
-  .hero-cta-secondary {
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--gold-line);
-  }
-  .hero-cta-secondary:hover {
-    border-color: var(--gold-line-strong);
-    background: var(--surface-raised);
-  }
-  .hero-facts {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-    color: var(--muted);
-    font-size: 0.80rem;
-  }
-  @media (min-width: 520px) {
-    .hero-facts { font-size: 0.88rem; gap: 8px 12px; }
-  }
-  .hero-facts span[aria-hidden="true"] {
-    color: var(--gold);
-  }
-
-  /* Interactive Animated Science Lab Stage */
-  .lab-stage {
-    position: relative;
-    background: linear-gradient(165deg, rgba(19, 29, 54, 0.95) 0%, rgba(11, 18, 36, 0.98) 100%);
-    border: 1px solid var(--gold-line);
-    border-radius: var(--radius-lg);
-    padding: 14px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 246, 219, 0.10),
-      0 24px 48px -28px rgba(0, 0, 0, 0.85);
-    overflow: hidden;
-  }
-  .lab-stage-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 10px;
-    margin-bottom: 12px;
-  }
-  .lab-stage-label {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(0.84rem, 3.6vw, 0.96rem);
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .lab-tabs {
-    display: inline-flex;
-    padding: 3px;
-    border-radius: 10px;
-    background: rgba(7, 11, 23, 0.85);
-    border: 1px solid var(--line);
-    gap: 4px;
-    flex-shrink: 0;
-  }
-  .lab-tab {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 5px 9px;
-    border-radius: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.16s ease, color 0.16s ease;
-  }
-  @media (min-width: 480px) {
-    .lab-stage { padding: 18px; }
-    .lab-tab { font-size: 0.82rem; padding: 6px 11px; }
-  }
-  .lab-tab[aria-selected="true"] {
-    background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-    color: var(--gold-ink);
-  }
-  .lab-canvas {
-    position: relative;
-    height: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
-    background:
-      radial-gradient(circle at 50% 48%, rgba(234, 179, 8, 0.14) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%),
-      rgba(5, 8, 17, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    overflow: hidden;
-  }
-  .lab-svg {
-    width: 100%;
-    max-width: 340px;
-    height: 228px;
-    display: block;
-  }
-  .lab-svg[hidden] {
-    display: none;
-  }
-  .lab-caption {
-    margin: 14px 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-  }
-  .lab-caption strong {
-    color: var(--gold-bright);
-    font-weight: 600;
-  }
-
-  /* SVG animations (compositor-friendly transform & opacity only) */
-  .orbit-spin-slow {
-    transform-box: view-box;
-    transform-origin: 170px 114px;
-    animation: spinSlow 22s linear infinite;
-  }
-  .orbit-spin-rev {
-    transform-box: view-box;
-    transform-origin: 170px 114px;
-    animation: spinRev 16s linear infinite;
-  }
-  .core-pulse {
-    transform-box: view-box;
-    transform-origin: 170px 114px;
-    animation: corePulse 4s ease-in-out infinite;
-  }
-  .float-particle {
-    animation: particleFloat 5.5s ease-in-out infinite;
-  }
-  .float-particle-b {
-    animation: particleFloat 7s ease-in-out -2.4s infinite;
-  }
-  .pendulum-swing {
-    transform-box: view-box;
-    transform-origin: 170px 34px;
-    animation: pendulumSwing 3.4s ease-in-out infinite;
-  }
-  .wave-shift {
-    animation: waveDrift 4.6s ease-in-out infinite;
-  }
-  .bio-cell-pulse {
-    transform-box: view-box;
-    transform-origin: 122px 114px;
-    animation: corePulse 4.8s ease-in-out infinite;
-  }
-  .bio-helix-float {
-    transform-box: view-box;
-    transform-origin: 256px 114px;
-    animation: helixSway 5.2s ease-in-out infinite;
-  }
-  @keyframes spinSlow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes spinRev {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
-  @keyframes corePulse {
-    0%, 100% { transform: scale(0.96); opacity: 0.88; }
-    50% { transform: scale(1.05); opacity: 1; }
-  }
-  @keyframes particleFloat {
-    0%, 100% { transform: translateY(0px); opacity: 0.65; }
-    50% { transform: translateY(-9px); opacity: 1; }
-  }
-  @keyframes pendulumSwing {
-    0%, 100% { transform: rotate(-16deg); }
-    50% { transform: rotate(16deg); }
-  }
-  @keyframes waveDrift {
-    0%, 100% { transform: translateX(0px); opacity: 0.82; }
-    50% { transform: translateX(-14px); opacity: 1; }
-  }
-  @keyframes helixSway {
-    0%, 100% { transform: translateY(0px) scaleY(0.98); opacity: 0.88; }
-    50% { transform: translateY(-5px) scaleY(1.02); opacity: 1; }
-  }
-
-  /* Download section */
-  .section {
-    padding: 20px 0 36px;
-  }
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px 24px;
-    margin-bottom: 20px;
-  }
-  .section-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
-    letter-spacing: -0.015em;
-    color: var(--ink);
-  }
-  .section-sub {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.96rem;
-  }
-
-  .download-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    align-items: stretch;
-  }
-  @media (min-width: 760px) {
-    .download-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .dl-card {
-    position: relative;
-    background: linear-gradient(175deg, var(--surface-raised) 0%, var(--surface) 100%);
-    border: 1px solid var(--gold-line);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 246, 219, 0.08),
-      0 20px 40px -28px rgba(0, 0, 0, 0.85);
-    transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .dl-card:hover {
-    border-color: var(--gold-line-strong);
-  }
-  .dl-card.is-recommended {
-    border-color: var(--gold-line-strong);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 246, 219, 0.14),
-      0 0 0 1px rgba(234, 179, 8, 0.25),
-      0 24px 48px -26px rgba(234, 179, 8, 0.24);
-  }
-
-  .dl-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-  }
-  .dl-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    background: rgba(234, 179, 8, 0.12);
-    border: 1px solid var(--gold-line);
-    color: var(--gold-bright);
-  }
-  .dl-heading-wrap {
-    min-width: 0;
-    flex: 1;
-  }
-  .dl-kicker {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--gold-bright);
-    min-height: 1.2em;
-  }
-  .dl-card h2 {
-    margin: 2px 0 0;
-    font-family: var(--font-display);
-    font-size: 1.38rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  .dl-summary {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.95rem;
-  }
-
-  .meta {
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-size: 0.92rem;
-    font-variant-numeric: tabular-nums;
-    display: grid;
-    gap: 8px;
-    min-height: 62px;
-  }
-  .meta-line {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .meta-hash-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 0.82rem;
-  }
-  .meta-hash-text {
-    min-width: 0;
-    flex: 1;
-    line-height: 1.45;
-  }
-  code {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--gold-bright);
-    word-break: break-all;
-  }
-  .copy-btn {
-    flex-shrink: 0;
-    border: 1px solid var(--line);
-    background: rgba(7, 11, 23, 0.75);
-    color: var(--ink-soft);
-    border-radius: 8px;
-    padding: 6px 12px;
-    min-height: 32px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: border-color 0.16s ease, color 0.16s ease;
-  }
-  .copy-btn:hover,
-  .copy-btn:focus-visible {
-    border-color: var(--gold-line-strong);
-    color: var(--gold-bright);
-  }
-
-  a.btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-align: center;
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.04rem;
-    min-height: 54px;
-    padding: 14px 22px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #d97706 100%);
-    color: var(--gold-ink);
-    box-shadow: 0 12px 26px -12px rgba(234, 179, 8, 0.72);
-    white-space: nowrap;
-    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.16s ease, opacity 0.16s ease;
-  }
-  a.btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.05);
-  }
-  a.btn:active {
-    transform: scale(0.985);
-  }
-  a.btn[aria-disabled="true"] {
-    opacity: 0.58;
-    pointer-events: none;
-    box-shadow: none;
-  }
-
-  details {
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-    margin-top: auto;
-  }
-  summary {
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 0.94rem;
-    color: var(--ink);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 36px;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary .chev {
-    color: var(--gold-bright);
-    transition: transform 0.18s ease;
-    flex-shrink: 0;
-  }
-  details[open] summary .chev {
-    transform: rotate(180deg);
-  }
-  ol {
-    margin: 10px 0 0;
-    padding-left: 1.3em;
-    color: var(--ink-soft);
-    font-size: 0.92rem;
-    line-height: 1.58;
-  }
-  li {
-    margin: 7px 0;
-  }
-  li b {
-    color: var(--ink);
-  }
-
-  /* Student highlights strip (clean editorial columns, no cards-within-cards) */
-  .highlights {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 28px 0;
-    margin: 12px 0 28px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  @media (min-width: 760px) {
-    .highlights {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-  }
-  .hl-item h3 {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .hl-num {
-    color: var(--gold-bright);
-    margin-right: 6px;
-    font-variant-numeric: tabular-nums;
-  }
-  .hl-item p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.93rem;
-  }
-
-  /* Security verification callout (all-around hairline border, no border-l-4 stripe) */
-  .note {
-    background: linear-gradient(135deg, rgba(234, 179, 8, 0.10) 0%, rgba(19, 29, 54, 0.95) 100%);
-    border: 1px solid var(--gold-line);
-    border-radius: var(--radius-lg);
-    padding: 22px 24px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  @media (min-width: 820px) {
-    .note {
-      grid-template-columns: 1.25fr 0.75fr;
-      align-items: center;
-      gap: 28px;
-    }
-  }
-  .note h2 {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--gold-bright);
-  }
-  .note p {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.94rem;
-  }
-  .verify-cmd {
-    background: var(--bg-deep);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    word-break: break-word;
-  }
-  .verify-cmd strong {
-    display: block;
-    color: var(--gold-bright);
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    margin-bottom: 4px;
-  }
-
-  /* Footer & WhatsApp Support */
-  footer {
-    margin-top: 28px;
-    border-top: 1px solid var(--line);
-    padding: 26px 0 44px;
-  }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    color: var(--muted);
-    font-size: 0.93rem;
-  }
-  .footer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-  }
-  .wa-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 18px;
-    border-radius: 11px;
-    background: rgba(52, 211, 153, 0.14);
-    border: 1px solid rgba(52, 211, 153, 0.42);
-    color: #a7f3d0;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 0.16s ease, border-color 0.16s ease;
-  }
-  .wa-link:hover,
-  .wa-link:focus-visible {
-    background: rgba(52, 211, 153, 0.24);
-    border-color: rgba(52, 211, 153, 0.78);
-  }
-  .all-link {
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    white-space: nowrap;
-    padding: 8px 4px;
-  }
-  .all-link:hover {
-    color: var(--gold-bright);
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  summary:focus-visible {
-    outline: 3px solid var(--gold-bright);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .orbit-spin-slow,
-    .orbit-spin-rev,
-    .core-pulse,
-    .float-particle,
-    .float-particle-b,
-    .pendulum-swing,
-    .wave-shift,
-    .bio-cell-pulse,
-    .bio-helix-float {
-      animation: none !important;
-    }
-    a.btn, .hero-cta-primary, .hero-cta-secondary, .dl-card, .nav-cta {
-      transition: none !important;
-    }
-  }
+:root{color-scheme:dark;--bg:#080c16;--panel:#111a2b;--panel2:#172238;--ink:#f7f8fc;--soft:#c5cede;--muted:#8f9bb0;--gold:#f4c430;--gold2:#d99b12;--line:rgba(255,255,255,.11);--green:#65d6a2;--radius:22px;font-family:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 80% -15%,rgba(244,196,48,.17),transparent 42%),radial-gradient(ellipse at 0% 35%,rgba(52,119,190,.13),transparent 40%),var(--bg)}
+a{color:inherit}.shell{width:min(1080px,calc(100% - 36px));margin:auto}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ffe17a,#d99b12);display:grid;place-items:center;color:#17120a;font-weight:800;font-size:17px;box-shadow:0 5px 20px #eab30835}
+.nav-right{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #65d6a2}
+main{padding:36px 0 54px}
+.intro{text-align:center;max-width:720px;margin:0 auto 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+h1{font:700 clamp(32px,5vw,52px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.045em;margin:0}
+h1 span{color:var(--gold)}
+.lead{color:var(--soft);font-size:15px;line-height:1.65;max-width:590px;margin:14px auto 0}
+.download-shell{max-width:790px;margin:0 auto;background:linear-gradient(145deg,rgba(25,37,59,.97),rgba(13,21,36,.98));border:1px solid rgba(244,196,48,.27);border-radius:var(--radius);padding:22px;box-shadow:0 26px 80px #0006,inset 0 1px #ffffff12}
+.choose-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 11px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.platform{border:1px solid var(--line);background:#0b1220;color:var(--soft);border-radius:14px;padding:12px 8px;min-height:68px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font:700 14px "DM Sans",sans-serif;transition:.18s ease}
+.platform svg{width:21px;height:21px;flex:none}.platform:hover{border-color:#f4c43088;color:var(--ink)}.platform[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:rgba(244,196,48,.10);box-shadow:inset 0 0 0 1px #f4c43025}
+.product{margin-top:16px;border:1px solid var(--line);border-radius:17px;background:rgba(5,10,19,.48);padding:20px}
+.product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.product-title{font:700 21px "Space Grotesk",sans-serif;margin:0}
+.product-desc{color:var(--muted);font-size:13px;margin:5px 0 0;line-height:1.5}
+.version{white-space:nowrap;border:1px solid #65d6a244;color:var(--green);border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:8px 17px;color:var(--soft);font-size:12px;margin:16px 0}
+.meta span{display:inline-flex;align-items:center;gap:6px}.meta b{color:var(--ink);font-weight:700}
+.arch{margin:14px 0 0}.arch-label{font-size:12px;color:var(--muted);margin-bottom:8px}
+.arch-options{display:flex;gap:8px;flex-wrap:wrap}.arch-btn{border:1px solid var(--line);background:#0b1220;color:var(--soft);padding:9px 12px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}.arch-btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#f4c43012}
+.download{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;border-radius:13px;background:linear-gradient(110deg,#ffe17a,#f4c430 55%,#d99b12);color:#17120a;text-decoration:none;font:800 16px "Space Grotesk",sans-serif;box-shadow:0 10px 28px #eab30830;transition:transform .18s,filter .18s}
+.download:hover{transform:translateY(-2px);filter:brightness(1.05)}.download[aria-disabled=true]{opacity:.55;pointer-events:none;filter:grayscale(.5)}.download svg{width:19px;height:19px}
+.status{min-height:19px;color:var(--muted);font-size:11px;text-align:center;margin:9px 0 0}
+.extra{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px}
+.extra button,.extra a{background:none;border:0;padding:4px;color:var(--muted);font:600 12px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}.extra button:hover,.extra a:hover{color:var(--gold)}
+.hash-panel{display:none;margin-top:13px;padding:12px;border-radius:12px;background:#080d17;border:1px solid var(--line)}.hash-panel.open{display:block}
+.hash-title{font-size:11px;color:var(--muted);margin-bottom:6px}.hash-row{display:flex;gap:8px;align-items:flex-start}.hash-row code{font:11px/1.5 ui-monospace,monospace;color:var(--gold);word-break:break-all;flex:1}.copy{border:1px solid var(--line);border-radius:8px;background:#172238;color:var(--soft);padding:6px 9px;font-size:11px;cursor:pointer}
+.help{max-width:790px;margin:17px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.help details{border:1px solid var(--line);border-radius:14px;background:#101929;padding:13px 15px}
+.help summary{font-weight:700;font-size:12px;cursor:pointer;color:var(--soft)}
+.help p{color:var(--muted);font-size:12px;line-height:1.65;margin:10px 0 2px}
+.benefits{max-width:790px;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.benefit{border-top:1px solid var(--line);padding-top:14px}.benefit strong{font:600 14px "Space Grotesk",sans-serif}.benefit p{font-size:12px;line-height:1.6;color:var(--muted);margin:6px 0 0}
+footer{border-top:1px solid var(--line);padding:19px 0 26px;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.support{color:var(--gold);font-weight:700;text-decoration:none}
+@media(max-width:600px){main{padding:26px 0 40px}.shell{width:min(100% - 24px,1080px)}.intro{margin-bottom:20px}.lead{font-size:13px}.download-shell{padding:14px;border-radius:18px}.platform{flex-direction:column;gap:5px;min-height:66px;font-size:12px}.product{padding:15px}.product-title{font-size:18px}.version{font-size:10px}.help{grid-template-columns:1fr}.benefits{grid-template-columns:1fr;gap:15px;margin-top:26px}.benefit{padding-top:11px}.nav-right{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
+<header><div class="shell nav">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true">U</span><span>THE ULTIMATE SCIENCE APP</span></a>
+<div class="nav-right"><span class="live-dot" aria-hidden="true"></span> Official download centre</div>
+</div></header>
+<main class="shell">
+<section class="intro">
+<div class="eyebrow">Learn anywhere · Even offline</div>
+<h1>Science without <span>limits.</span></h1>
+<p class="lead">Your complete Science learning studio for Chemistry, Physics and Biology. Choose your device to get the latest official release.</p>
+</section>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="#top">The Ultimate Science App</a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#downloads">Downloads</a>
-      <a href="#features">What is inside</a>
-      <a href="#verify">Verify file</a>
-    </nav>
-    <a class="nav-cta" href="https://wa.me/233249794270" aria-label="WhatsApp support"><span class="cta-short">Support</span><span class="cta-long">WhatsApp support</span></a>
-  </div>
-</header>
+<section class="download-shell" aria-label="Choose and download your app">
+<p class="choose-label">1. Choose your device</p>
+<div class="platforms" role="group" aria-label="Platform">
+<button class="platform" type="button" data-platform="android" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>Android
+</button>
+<button class="platform" type="button" data-platform="windows" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Windows
+</button>
+<button class="platform" type="button" data-platform="mac" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M2 21h20M9 17l-1 4m7-4 1 4"/></svg>macOS
+</button>
+</div>
 
-<main id="top" class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-grid">
-      <div>
-        <p class="hero-kicker">A3 Educational Consult · Senior High School Science</p>
-        <h1 id="hero-title">Master Science <span class="gold-word">Without Internet</span></h1>
-        <p class="hero-lead">Master Chemistry, Physics, and Biology offline—with interactive virtual labs, 3D molecular models, cellular &amp; organism studies, complete topic notes, and WASSCE-style practice on your phone, Windows computer or Mac.</p>
-        <div class="hero-actions">
-          <a class="hero-cta-primary" href="#downloads">Download the App</a>
-          <a class="hero-cta-secondary" href="#verify">Verify Checksum</a>
-        </div>
-        <div class="hero-facts">
-          <span>Chemistry, Physics &amp; Biology</span>
-          <span aria-hidden="true">·</span>
-          <span>Offline-ready</span>
-          <span aria-hidden="true">·</span>
-          <span>Android, Windows &amp; Mac</span>
-        </div>
-      </div>
+<div class="product" aria-live="polite">
+<div class="product-head">
+<div><h2 class="product-title" id="product-title">Choose your platform</h2><p class="product-desc" id="product-desc">Your download details will appear here.</p></div>
+<span class="version" id="version">Loading releases…</span>
+</div>
+<div class="meta" id="meta"><span>Checking the latest available version</span></div>
+<div class="arch" id="arch" hidden>
+<div class="arch-label">2. Select your Mac processor</div>
+<div class="arch-options" role="group" aria-label="Mac processor">
+<button class="arch-btn" type="button" data-arch="arm64" aria-pressed="true">Apple chip · M1 or newer</button>
+<button class="arch-btn" type="button" data-arch="x64" aria-pressed="false">Intel processor</button>
+</div>
+</div>
+<a class="download" id="download" href="#" aria-disabled="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+<span id="download-label">Select a device to continue</span>
+</a>
+<p class="status" id="status" role="status">Release information is loaded securely from the official release manifests.</p>
+<div class="extra"><button type="button" id="hash-toggle" hidden>View SHA-256 fingerprint</button><a href="#install-help">Installation help</a></div>
+<div class="hash-panel" id="hash-panel"><div class="hash-title">Verify that your downloaded file has not changed (SHA-256)</div><div class="hash-row"><code id="hash-value"></code><button class="copy" type="button" id="copy-hash">Copy</button></div></div>
+</div>
+</section>
 
-      <aside class="lab-stage" aria-label="Interactive Science subject preview">
-        <div class="lab-stage-head">
-          <span class="lab-stage-label" id="stage-title">Chemistry Lab Preview</span>
-          <div class="lab-tabs" role="tablist" aria-label="Science subject preview">
-            <button type="button" class="lab-tab" role="tab" id="tab-chem" aria-selected="true" aria-controls="svg-chem">Chemistry</button>
-            <button type="button" class="lab-tab" role="tab" id="tab-phys" aria-selected="false" aria-controls="svg-phys">Physics</button>
-            <button type="button" class="lab-tab" role="tab" id="tab-bio" aria-selected="false" aria-controls="svg-bio">Biology</button>
-          </div>
-        </div>
+<section class="help" id="install-help" aria-label="Installation help">
+<details><summary>Android installation</summary><p>Download the APK, open it and follow Android's installation prompts. If asked, allow your browser to install apps from this source. Open the app and enter your activation code.</p></details>
+<details><summary>Windows installation</summary><p>Download and open the setup file. If Windows displays a SmartScreen warning, review the publisher information before choosing whether to continue. Then open the app and enter your activation code.</p></details>
+<details><summary>Mac installation</summary><p>Choose the file matching your Mac processor, open the DMG and drag the app into Applications. If macOS blocks the app, check the publisher and follow Apple's current Privacy &amp; Security guidance before allowing it to open.</p></details>
+<details><summary>Which Mac version do I need?</summary><p>On your Mac, open the Apple menu and choose About This Mac. It identifies whether your computer uses an Apple chip (M-series) or an Intel processor.</p></details>
+</section>
 
-        <div class="lab-canvas">
-          <!-- Chemistry animated orbital & molecular lattice SVG -->
-          <svg id="svg-chem" class="lab-svg" viewBox="0 0 340 228" role="img" aria-label="Animated atomic orbitals and benzene ring model">
-            <defs>
-              <radialGradient id="chemGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#facc15" stop-opacity="0.95"/>
-                <stop offset="55%" stop-color="#eab308" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="170" cy="114" r="76" fill="url(#chemGlow)" opacity="0.35"/>
-            <g class="orbit-spin-slow">
-              <ellipse cx="170" cy="114" rx="108" ry="38" fill="none" stroke="#eab308" stroke-opacity="0.55" stroke-width="1.6" transform="rotate(-24 170 114)"/>
-              <circle cx="272" cy="95" r="5" fill="#facc15"/>
-              <circle cx="68" cy="133" r="4" fill="#38bdf8"/>
-            </g>
-            <g class="orbit-spin-rev">
-              <ellipse cx="170" cy="114" rx="108" ry="38" fill="none" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.6" transform="rotate(32 170 114)"/>
-              <circle cx="255" cy="148" r="4.5" fill="#38bdf8"/>
-              <circle cx="85" cy="80" r="4.5" fill="#facc15"/>
-            </g>
-            <g class="core-pulse">
-              <polygon points="170,82 198,98 198,130 170,146 142,130 142,98" fill="rgba(234,179,8,0.14)" stroke="#facc15" stroke-width="2.2"/>
-              <circle cx="170" cy="114" r="14" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <circle cx="170" cy="114" r="5.5" fill="#facc15"/>
-              <circle cx="170" cy="82" r="3.5" fill="#f8fafc"/>
-              <circle cx="198" cy="98" r="3.5" fill="#f8fafc"/>
-              <circle cx="198" cy="130" r="3.5" fill="#f8fafc"/>
-              <circle cx="170" cy="146" r="3.5" fill="#f8fafc"/>
-              <circle cx="142" cy="130" r="3.5" fill="#f8fafc"/>
-              <circle cx="142" cy="98" r="3.5" fill="#f8fafc"/>
-            </g>
-            <circle class="float-particle" cx="46" cy="54" r="3" fill="#facc15"/>
-            <circle class="float-particle-b" cx="294" cy="182" r="3.5" fill="#38bdf8"/>
-            <circle class="float-particle" cx="288" cy="48" r="2.5" fill="#818cf8"/>
-          </svg>
-
-          <!-- Physics animated wave & harmonic pendulum SVG -->
-          <svg id="svg-phys" class="lab-svg" viewBox="0 0 340 228" role="img" aria-label="Animated harmonic pendulum and wave oscilloscope" hidden>
-            <line x1="56" y1="34" x2="284" y2="34" stroke="rgba(250,204,21,0.5)" stroke-width="2"/>
-            <path d="M 118 148 Q 170 166 222 148" fill="none" stroke="rgba(56,189,248,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <g class="pendulum-swing">
-              <line x1="170" y1="34" x2="170" y2="132" stroke="#cbd5e1" stroke-width="2"/>
-              <circle cx="170" cy="132" r="14" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
-            </g>
-            <g class="wave-shift">
-              <path d="M 28 192 Q 64 166 100 192 T 172 192 T 244 192 T 316 192" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-              <path d="M 28 192 Q 64 214 100 192 T 172 192 T 244 192 T 316 192" fill="none" stroke="#facc15" stroke-opacity="0.55" stroke-width="1.6"/>
-            </g>
-            <circle class="float-particle" cx="56" cy="96" r="3" fill="#38bdf8"/>
-            <circle class="float-particle-b" cx="282" cy="92" r="3" fill="#facc15"/>
-          </svg>
-
-          <!-- Biology animated eukaryotic cell & DNA double-helix SVG -->
-          <svg id="svg-bio" class="lab-svg" viewBox="0 0 340 228" role="img" aria-label="Animated eukaryotic cell organelles and DNA double helix" hidden>
-            <defs>
-              <radialGradient id="bioGlow" cx="40%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/>
-                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.24"/>
-                <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="122" cy="114" r="82" fill="url(#bioGlow)" opacity="0.34"/>
-            <!-- Eukaryotic cell body -->
-            <g class="bio-cell-pulse">
-              <ellipse cx="122" cy="114" rx="74" ry="62" fill="rgba(52, 211, 153, 0.08)" stroke="#34d399" stroke-width="2.2"/>
-              <ellipse cx="122" cy="114" rx="67" ry="55" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>
-              <!-- Nucleus & nucleolus -->
-              <circle cx="116" cy="112" r="24" fill="rgba(234, 179, 8, 0.14)" stroke="#facc15" stroke-width="2" stroke-dasharray="10 3"/>
-              <circle cx="116" cy="112" r="9" fill="#facc15" opacity="0.88"/>
-              <!-- Mitochondrion -->
-              <g transform="translate(154 84) rotate(28)">
-                <ellipse cx="0" cy="0" rx="16" ry="8" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.6"/>
-                <path d="M -11 0 Q -6 -4 -2 0 T 6 0 T 11 0" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
-              </g>
-              <!-- Chloroplast / vacuole -->
-              <g transform="translate(88 148) rotate(-18)">
-                <ellipse cx="0" cy="0" rx="15" ry="7.5" fill="rgba(52, 211, 153, 0.18)" stroke="#34d399" stroke-width="1.5"/>
-                <line x1="-8" y1="-2" x2="8" y2="-2" stroke="#34d399" stroke-width="1.2"/>
-                <line x1="-8" y1="2" x2="8" y2="2" stroke="#34d399" stroke-width="1.2"/>
-              </g>
-              <circle cx="80" cy="84" r="3" fill="#38bdf8"/>
-              <circle cx="152" cy="144" r="3" fill="#facc15"/>
-            </g>
-            <!-- DNA double helix -->
-            <g class="bio-helix-float">
-              <path d="M 234 40 C 278 58, 278 90, 234 114 C 190 138, 190 170, 234 188" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M 278 40 C 234 58, 234 90, 278 114 C 322 138, 322 170, 278 188" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Base-pair rungs -->
-              <line x1="242" y1="54" x2="270" y2="54" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="248" y1="74" x2="264" y2="74" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="246" y1="94" x2="266" y2="94" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="234" y1="114" x2="278" y2="114" stroke="#f8fafc" stroke-opacity="0.6" stroke-width="1.6" stroke-dasharray="3 3"/>
-              <line x1="214" y1="134" x2="298" y2="134" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="208" y1="154" x2="304" y2="154" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="218" y1="174" x2="294" y2="174" stroke="#facc15" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="234" cy="40" r="3.5" fill="#34d399"/>
-              <circle cx="278" cy="40" r="3.5" fill="#38bdf8"/>
-              <circle cx="234" cy="188" r="3.5" fill="#34d399"/>
-              <circle cx="278" cy="188" r="3.5" fill="#38bdf8"/>
-            </g>
-            <circle class="float-particle" cx="38" cy="60" r="3" fill="#34d399"/>
-            <circle class="float-particle-b" cx="308" cy="72" r="2.8" fill="#facc15"/>
-            <circle class="float-particle" cx="192" cy="44" r="2.5" fill="#38bdf8"/>
-          </svg>
-        </div>
-
-        <div class="lab-caption">
-          <span id="stage-summary"><strong>Titration, Organic &amp; 3D Molecules</strong> · Interactive lab benches</span>
-          <span>Offline Ready</span>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section id="downloads" class="section" aria-labelledby="downloads-title">
-    <div class="section-head">
-      <h2 id="downloads-title" class="section-title">Choose your device</h2>
-      <p class="section-sub">Official signed releases published straight from the developer build pipeline.</p>
-    </div>
-
-    <div class="download-grid">
-      <section class="card dl-card" id="android-card" aria-labelledby="a">
-        <div class="dl-top">
-          <div class="dl-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-          </div>
-          <div class="dl-heading-wrap">
-            <div class="dl-kicker" id="android-kicker">Mobile &amp; Tablet (.apk)</div>
-            <h2 id="a">Android phone or tablet</h2>
-          </div>
-        </div>
-
-        <p class="dl-summary">Complete offline Science workspace—Chemistry, Physics, and Biology—built for Android phones and tablets, with built-in update alerts.</p>
-
-        <div class="meta" id="android-meta">
-          <span class="meta-line">Checking the latest version…</span>
-        </div>
-
-        <a class="btn" id="android-btn" href="#downloads" aria-disabled="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Download for Android</span>
-        </a>
-
-        <details>
-          <summary>
-            <span>How to install on Android</span>
-            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <ol>
-            <li>Tap the button. Your phone downloads a file ending in <b>.apk</b>.</li>
-            <li>Open the downloaded file. If Android asks, allow your browser to install apps from this source, then go back and tap Install.</li>
-            <li>If Google Play Protect warns that the app is from an unknown developer, choose <b>Install anyway</b>. The app is checked and signed by its publisher, A3 Educational Consult.</li>
-            <li>Open the app and enter your activation code. Later versions tell you when an update is ready.</li>
-          </ol>
-        </details>
-      </section>
-
-      <section class="card dl-card" id="windows-card" aria-labelledby="w">
-        <div class="dl-top">
-          <div class="dl-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <div class="dl-heading-wrap">
-            <div class="dl-kicker" id="windows-kicker">Windows 10 &amp; 11 Setup (.exe)</div>
-            <h2 id="w">Windows laptop or computer</h2>
-          </div>
-        </div>
-
-        <p class="dl-summary">Full-screen desktop Science studio covering Chemistry, Physics, and Biology for laptops and PCs, with silent verified updates.</p>
-
-        <div class="meta" id="windows-meta">
-          <span class="meta-line">Checking the latest version…</span>
-        </div>
-
-        <a class="btn" id="windows-btn" href="#downloads" aria-disabled="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Download for Windows</span>
-        </a>
-
-        <details>
-          <summary>
-            <span>How to install on Windows</span>
-            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <ol>
-            <li>Tap or click the button and wait for the download to finish. It is a large file.</li>
-            <li>Open the file. If Windows shows a blue “Windows protected your PC” box, choose <b>More info</b>, then <b>Run anyway</b>.</li>
-            <li>When it finishes, open The Ultimate Science App and enter your activation code.</li>
-            <li>After this, the app updates itself whenever the computer is online.</li>
-          </ol>
-        </details>
-      </section>
-
-      <section class="card dl-card" id="mac-card" aria-labelledby="m">
-        <div class="dl-top">
-          <div class="dl-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="16" height="11" rx="2"/>
-              <line x1="2" y1="19" x2="22" y2="19"/>
-            </svg>
-          </div>
-          <div class="dl-heading-wrap">
-            <div class="dl-kicker" id="mac-kicker">macOS 13 or newer (.dmg)</div>
-            <h2 id="m">Mac laptop or computer</h2>
-          </div>
-        </div>
-
-        <p class="dl-summary">The same Science studio on a Mac. Choose the button that matches your chip: Apple menu, then About This Mac.</p>
-
-        <div class="meta" id="mac-arm64-meta">
-          <span class="meta-line">Checking the latest version…</span>
-        </div>
-
-        <a class="btn" id="mac-arm64-btn" href="#downloads" aria-disabled="true">
-          <span>Mac with Apple chip (M1 or newer)</span>
-        </a>
-
-        <div class="meta" id="mac-x64-meta">
-          <span class="meta-line">Checking the latest version…</span>
-        </div>
-
-        <a class="btn" id="mac-x64-btn" href="#downloads" aria-disabled="true">
-          <span>Mac with Intel chip</span>
-        </a>
-
-        <details>
-          <summary>
-            <span>How to install on a Mac</span>
-            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <ol>
-            <li>Download the file for your chip and open it.</li>
-            <li>Drag the app into <b>Applications</b>, then open it. macOS will refuse the first time.</li>
-            <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>.</li>
-            <li>Enter your activation code. To update later, download the new version from this page.</li>
-          </ol>
-        </details>
-      </section>
-    </div>
-  </section>
-
-  <section id="features" class="highlights" aria-label="What students get inside the app">
-    <div class="hl-item">
-      <h3><span class="hl-num">01.</span> Complete Science Notes &amp; Formulas</h3>
-      <p>Study Senior High School Chemistry, Physics, and Biology anytime without mobile data—notes, laws, diagrams, and worked examples stay stored on your device.</p>
-    </div>
-    <div class="hl-item">
-      <h3><span class="hl-num">02.</span> Virtual Labs, Models &amp; Living Systems</h3>
-      <p>Run titration benches, salt tests, organic pathways, optics, circuits, and orbital sims alongside Cell Biology, Ecology, and Human &amp; Plant Systems.</p>
-    </div>
-    <div class="hl-item">
-      <h3><span class="hl-num">03.</span> WASSCE Practice &amp; Verified Updates</h3>
-      <p>Test yourself across the Science syllabus with timed WASSCE-style questions, instant explanations, and cryptographically signed updates whenever you connect online.</p>
-    </div>
-  </section>
-
-  <section id="verify" class="note" aria-labelledby="verify-title">
-    <div>
-      <h2 id="verify-title">Only download from this official page</h2>
-      <p>A copy shared from anywhere else may have been changed. If you want to verify your download, the SHA-256 <b>fingerprint</b> shown above each download button must match the one calculated from the file on your device.</p>
-    </div>
-    <div class="verify-cmd">
-      <strong>Windows PowerShell quick check</strong>
-      Get-FileHash .\Ultimate-Science-App-Setup-*.exe -Algorithm SHA256
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-inner">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#fff;padding:4px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.28);">
-          <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
-            <path d="M12 24 A22 22 0 0 1 36 10" fill="none" stroke="#e91e8c" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M10 38 A22 22 0 0 1 11 27" fill="none" stroke="#7b2d8e" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M51 39 A22 22 0 0 1 14 42" fill="none" stroke="#00aeef" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M16 42 L26 22 H31 L34 42 H29 L28.2 37 H21.8 L19.5 42 Z M23.3 33 H27.7 L27 27 Z" fill="#82821e"/>
-            <path d="M35 20 H53 V26 L44 30 H52 C54 34 53 41 48 42 H33 L35 37 H46 L46.5 34 H36 L42 26 H34 Z" fill="#82821e"/>
-          </svg>
-        </span>
-        <span>© 2026 A3 Educational Consult · Need an activation code or help?</span>
-      </div>
-      <div class="footer-actions">
-        <a class="wa-link" href="https://wa.me/233249794270">Message the publisher on WhatsApp</a>
-      </div>
-    </div>
-  </footer>
+<section class="benefits" aria-label="Inside the app">
+<div class="benefit"><strong>01 · Learn offline</strong><p>Keep core Science learning resources available without a constant internet connection.</p></div>
+<div class="benefit"><strong>02 · Explore and experiment</strong><p>Use interactive simulations, models and virtual practical activities.</p></div>
+<div class="benefit"><strong>03 · Practise with purpose</strong><p>Build confidence with Science questions, explanations and exam preparation.</p></div>
+</section>
 </main>
+<footer><div class="shell foot"><span>© 2026 A3 Educational Consult · The Ultimate Science App</span><a class="support" href="https://wa.me/233249794270">Need help? Contact support on WhatsApp</a></div></footer>
 
 <script>
-const RAW = 'https://raw.githubusercontent.com/P-1411/uca-releases/main/';
-const mb = (n) => n ? (n / 1048576).toFixed(0) + ' MB' : '';
-const SAFE = /^https:\/\/github\.com\/P-1411\/uca-releases\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
-
-function show(id, label, info) {
-  const meta = document.getElementById(id + '-meta');
-  const btn = document.getElementById(id + '-btn');
-  if (!info || !SAFE.test(String(info.url))) {
-    const err = document.createElement('span');
-    err.textContent = 'The latest release information is temporarily unavailable. Please refresh this page and try again.';
-    meta.replaceChildren(err);
-    return;
-  }
-
-  const line = document.createElement('span');
-  line.className = 'meta-line';
-  line.textContent = label + (info.size ? ' · ' + mb(info.size) : '');
-  const nodes = [line];
-
-  if (info.sha256) {
-    const row = document.createElement('div');
-    row.className = 'meta-hash-row';
-
-    const txt = document.createElement('div');
-    txt.className = 'meta-hash-text';
-    txt.append('Fingerprint (SHA-256): ');
-    const k = document.createElement('code');
-    k.textContent = info.sha256;
-    txt.append(k);
-
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'copy-btn';
-    copy.textContent = 'Copy';
-    copy.setAttribute('aria-label', 'Copy ' + id + ' SHA-256 fingerprint');
-    copy.addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(info.sha256).then(() => {
-          copy.textContent = 'Copied';
-          setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
-        }).catch(() => {});
-      }
-    });
-
-    row.append(txt, copy);
-    nodes.push(row);
-  }
-
-  meta.replaceChildren(...nodes);
-  btn.href = info.url;
-  btn.removeAttribute('aria-disabled');
+'use strict';
+const RAW='https://raw.githubusercontent.com/P-1411/uca-releases/main/';
+const SAFE=/^https:\/\/github\.com\/P-1411\/uca-releases\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
+const state={platform:null,arch:'arm64',data:{android:null,windows:null,mac:null}};
+const $=id=>document.getElementById(id);
+const size=n=>n?(n/1048576).toFixed(0)+' MB':'Size unavailable';
+function setStatus(message){$('status').textContent=message}
+function currentRelease(){
+ if(state.platform==='mac')return state.data.mac&&state.data.mac[state.arch];
+ return state.data[state.platform];
 }
-
-fetch(RAW + 'android.json', { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(j => show('android', 'Version ' + j.build, j))
-  .catch(() => show('android', '', null));
-
-fetch(RAW + 'windows.json', { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(j => show('windows', 'Version ' + j.version, j))
-  .catch(() => show('windows', '', null));
-
-fetch(RAW + 'mac.json', { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(j => ['arm64', 'x64'].forEach(a => show('mac-' + a, 'Version ' + j.version, j[a])))
-  .catch(() => ['arm64', 'x64'].forEach(a => show('mac-' + a, '', null)));
-
-// Interactive Chemistry / Physics / Biology preview switcher in the hero lab stage
-(function () {
-  const tabChem = document.getElementById('tab-chem');
-  const tabPhys = document.getElementById('tab-phys');
-  const tabBio = document.getElementById('tab-bio');
-  const svgChem = document.getElementById('svg-chem');
-  const svgPhys = document.getElementById('svg-phys');
-  const svgBio = document.getElementById('svg-bio');
-  const title = document.getElementById('stage-title');
-  const summary = document.getElementById('stage-summary');
-  if (!tabChem || !tabPhys || !tabBio || !svgChem || !svgPhys || !svgBio || !title || !summary) return;
-
-  const PREVIEWS = {
-    chem: {
-      title: 'Chemistry Lab Preview',
-      strong: 'Titration, Organic & 3D Molecules',
-      tail: ' · Interactive lab benches',
-    },
-    phys: {
-      title: 'Physics Lab Preview',
-      strong: 'Waves, Circuits, Optics & Mechanics',
-      tail: ' · Interactive lab benches',
-    },
-    bio: {
-      title: 'Biology Lab Preview',
-      strong: 'Cell Biology, Ecology & Living Systems',
-      tail: ' · Notes & WASSCE practice',
-    },
-  };
-
-  function toggleSvg(svg, show) {
-    if (show) svg.removeAttribute('hidden');
-    else svg.setAttribute('hidden', '');
-  }
-
-  function setSubject(subj) {
-    const meta = PREVIEWS[subj] || PREVIEWS.chem;
-    tabChem.setAttribute('aria-selected', subj === 'chem' ? 'true' : 'false');
-    tabPhys.setAttribute('aria-selected', subj === 'phys' ? 'true' : 'false');
-    tabBio.setAttribute('aria-selected', subj === 'bio' ? 'true' : 'false');
-    toggleSvg(svgChem, subj === 'chem');
-    toggleSvg(svgPhys, subj === 'phys');
-    toggleSvg(svgBio, subj === 'bio');
-    title.textContent = meta.title;
-    const strong = document.createElement('strong');
-    strong.textContent = meta.strong;
-    summary.replaceChildren(strong, document.createTextNode(meta.tail));
-  }
-
-  tabChem.addEventListener('click', () => setSubject('chem'));
-  tabPhys.addEventListener('click', () => setSubject('phys'));
-  tabBio.addEventListener('click', () => setSubject('bio'));
-
-  // Highlight the matching platform card for the visitor's current device
-  const ua = navigator.userAgent || '';
-  if (/Android/i.test(ua)) {
-    const card = document.getElementById('android-card');
-    const kicker = document.getElementById('android-kicker');
-    if (card) card.classList.add('is-recommended');
-    if (kicker) kicker.textContent = 'Recommended for this device · Mobile & Tablet (.apk)';
-  } else if (/Macintosh/i.test(ua) && !(navigator.maxTouchPoints > 1)) {
-    const card = document.getElementById('mac-card');
-    const kicker = document.getElementById('mac-kicker');
-    if (card) card.classList.add('is-recommended');
-    if (kicker) kicker.textContent = 'Recommended for this device · macOS 13 or newer (.dmg)';
-  } else if (/Windows/i.test(ua)) {
-    const card = document.getElementById('windows-card');
-    const kicker = document.getElementById('windows-kicker');
-    if (card) card.classList.add('is-recommended');
-    if (kicker) kicker.textContent = 'Recommended for this device · Windows 10 & 11 Setup (.exe)';
-  }
-
-  // Anonymous visitor and download click counters (sent silently to the existing Cloudflare Worker)
-  const STATS_URL = 'https://uca-inbox.lordevans39.workers.dev/dl/hit';
-  function trackHit(eventName, extra) {
-    try {
-      const body = JSON.stringify(Object.assign({ event: eventName }, extra || {}));
-      if (navigator.sendBeacon) {
-        const sent = navigator.sendBeacon(STATS_URL, new Blob([body], { type: 'text/plain' }));
-        if (sent) return;
-      }
-      fetch(STATS_URL, {
-        method: 'POST',
-        body,
-        keepalive: true,
-        headers: { 'content-type': 'text/plain' },
-      }).catch(() => {});
-    } catch { /* never block downloads */ }
-  }
-
-  try {
-    const isBot = /bot|crawler|spider|headless/i.test(ua);
-    if (!isBot && sessionStorage.getItem('uca-dl-visited') !== '1') {
-      sessionStorage.setItem('uca-dl-visited', '1');
-      const isUnique = localStorage.getItem('uca-dl-seen') !== '1';
-      localStorage.setItem('uca-dl-seen', '1');
-      trackHit('visit', { unique: isUnique });
-    }
-  } catch { /* ignore storage errors */ }
-
-  ['android', 'windows'].forEach((platform) => {
-    const btn = document.getElementById(platform + '-btn');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      if (btn.getAttribute('aria-disabled') === 'true') return;
-      trackHit(platform);
-    });
-  });
-})();
+function render(){
+ const p=state.platform;
+ document.querySelectorAll('[data-platform]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.platform===p)));
+ document.querySelectorAll('[data-arch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arch===state.arch)));
+ $('arch').hidden=p!=='mac';
+ const titles={android:'Android phone or tablet',windows:'Windows laptop or desktop',mac:'Mac laptop or desktop'};
+ const desc={android:'Android APK · Phones and tablets',windows:'Windows installer · Windows 10 and 11',mac:'macOS disk image · macOS 13 or newer'};
+ $('product-title').textContent=p?titles[p]:'Choose your platform';
+ $('product-desc').textContent=p?desc[p]:'Select Android, Windows or macOS above to see the matching download.';
+ const info=currentRelease();
+ const version=p?(p==='android'?'Build '+(state.data.android?.build??'—'):'Version '+(state.data[p]?.version??'—')):'';
+ $('version').textContent=p?(info?'Latest · '+version:'Release unavailable'):'Select a device';
+ const meta=$('meta');meta.replaceChildren();
+ if(!p){const t=document.createElement('span');t.textContent='The latest version and download link will appear here.';meta.append(t)}
+ else if(info&&SAFE.test(String(info.url||''))){
+  const v=document.createElement('span');v.innerHTML='<b>Version</b> '+(p==='android'?state.data.android.build:state.data[p].version);
+  const s=document.createElement('span');s.innerHTML='<b>File size</b> '+size(info.size);
+  meta.append(v,s);
+ }else{const t=document.createElement('span');t.textContent='The latest release information is temporarily unavailable.';meta.append(t)}
+ const btn=$('download');
+ if(info&&SAFE.test(String(info.url||''))){
+  btn.href=info.url;btn.removeAttribute('aria-disabled');
+  const labels={android:'Download for Android',windows:'Download for Windows',mac:state.arch==='arm64'?'Download for Mac · Apple chip':'Download for Mac · Intel'};
+  $('download-label').textContent=labels[p];
+  $('hash-toggle').hidden=!info.sha256;
+  $('hash-value').textContent=info.sha256||'';
+  $('hash-panel').classList.remove('open');
+  $('hash-toggle').textContent='View SHA-256 fingerprint';
+  setStatus('Ready to download · '+size(info.size));
+ }else{
+  btn.href='#';btn.setAttribute('aria-disabled','true');
+  $('download-label').textContent=p?'Download temporarily unavailable':'Select a device to continue';
+  $('hash-toggle').hidden=true;$('hash-panel').classList.remove('open');
+  if(p)setStatus('Could not load this release. Refresh the page and try again.');
+ }
+}
+async function loadManifest(name){
+ try{const r=await fetch(RAW+name+'.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){return null}
+}
+async function loadAll(){
+ const [android,windows,mac]=await Promise.all([loadManifest('android'),loadManifest('windows'),loadManifest('mac')]);
+ state.data={android,windows,mac};
+ render();
+}
+function detectPlatform(){
+ const ua=navigator.userAgent||'';
+ if(/Android/i.test(ua))return 'android';
+ if(/Windows/i.test(ua))return 'windows';
+ if(/Macintosh|Mac OS X/i.test(ua))return 'mac';
+ return 'windows';
+}
+document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{state.platform=b.dataset.platform;render()}));
+document.querySelectorAll('[data-arch]').forEach(b=>b.addEventListener('click',()=>{state.arch=b.dataset.arch;render()}));
+$('hash-toggle').addEventListener('click',()=>{const panel=$('hash-panel');const open=panel.classList.toggle('open');$('hash-toggle').textContent=open?'Hide SHA-256 fingerprint':'View SHA-256 fingerprint'});
+$('copy-hash').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('hash-value').textContent);$('copy-hash').textContent='Copied';setTimeout(()=>$('copy-hash').textContent='Copy',1500)}catch(e){$('copy-hash').textContent='Copy unavailable'}});
+function trackHit(eventName,extra){
+ try{const body=JSON.stringify(Object.assign({event:eventName},extra||{}));if(navigator.sendBeacon&&navigator.sendBeacon('https://uca-inbox.lordevans39.workers.dev/dl/hit',new Blob([body],{type:'text/plain'})))return;fetch('https://uca-inbox.lordevans39.workers.dev/dl/hit',{method:'POST',body,keepalive:true,headers:{'content-type':'text/plain'}}).catch(()=>{})}catch(e){}
+}
+try{const ua=navigator.userAgent||'';if(!/bot|crawler|spider|headless/i.test(ua)&&sessionStorage.getItem('uca-dl-visited')!=='1'){sessionStorage.setItem('uca-dl-visited','1');const unique=localStorage.getItem('uca-dl-seen')!=='1';localStorage.setItem('uca-dl-seen','1');trackHit('visit',{unique})}}catch(e){}
+$('download').addEventListener('click',()=>{if($('download').getAttribute('aria-disabled')==='true')return;if(state.platform==='android'||state.platform==='windows')trackHit(state.platform)});
+state.platform=detectPlatform();
+render();
+loadAll();
 </script>
 </body>
 </html>
