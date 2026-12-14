@@ -148,8 +148,8 @@ function render(){
  const meta=$('meta');meta.replaceChildren();
  if(!p){const t=document.createElement('span');t.textContent='The latest version and download link will appear here.';meta.append(t)}
  else if(info&&SAFE.test(String(info.url||''))){
-  const v=document.createElement('span');v.innerHTML='<b>Version</b> '+(p==='android'?state.data.android.build:state.data[p].version);
-  const s=document.createElement('span');s.innerHTML='<b>File size</b> '+size(info.size);
+  const v=document.createElement('span');const vb=document.createElement('b');vb.textContent='Version';v.append(vb,document.createTextNode(' '+(p==='android'?state.data.android.build:state.data[p].version)));
+  const s=document.createElement('span');const sb=document.createElement('b');sb.textContent='File size';s.append(sb,document.createTextNode(' '+size(info.size)));
   meta.append(v,s);
  }else{const t=document.createElement('span');t.textContent='The latest release information is temporarily unavailable.';meta.append(t)}
  const btn=$('download');
