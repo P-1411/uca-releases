@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download The Ultimate Science App</title>
-<meta name="description" content="Download The Ultimate Science App for Android and Windows. Senior high school Chemistry, Physics, and Biology that works without internet.">
+<meta name="description" content="Download The Ultimate Science App for Android, Windows and Mac. Senior high school Chemistry, Physics, and Biology that works without internet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -809,7 +809,7 @@
       <div>
         <p class="hero-kicker">A3 Educational Consult · Senior High School Science</p>
         <h1 id="hero-title">Master Science <span class="gold-word">Without Internet</span></h1>
-        <p class="hero-lead">Master Chemistry, Physics, and Biology offline—with interactive virtual labs, 3D molecular models, cellular &amp; organism studies, complete topic notes, and WASSCE-style practice on your phone or Windows computer.</p>
+        <p class="hero-lead">Master Chemistry, Physics, and Biology offline—with interactive virtual labs, 3D molecular models, cellular &amp; organism studies, complete topic notes, and WASSCE-style practice on your phone, Windows computer or Mac.</p>
         <div class="hero-actions">
           <a class="hero-cta-primary" href="#downloads">Download the App</a>
           <a class="hero-cta-secondary" href="#verify">Verify Checksum</a>
@@ -819,7 +819,7 @@
           <span aria-hidden="true">·</span>
           <span>Offline-ready</span>
           <span aria-hidden="true">·</span>
-          <span>Android &amp; Windows</span>
+          <span>Android, Windows &amp; Mac</span>
         </div>
       </div>
 
@@ -1041,6 +1041,52 @@
           </ol>
         </details>
       </section>
+
+      <section class="card dl-card" id="mac-card" aria-labelledby="m">
+        <div class="dl-top">
+          <div class="dl-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="11" rx="2"/>
+              <line x1="2" y1="19" x2="22" y2="19"/>
+            </svg>
+          </div>
+          <div class="dl-heading-wrap">
+            <div class="dl-kicker" id="mac-kicker">macOS 13 or newer (.dmg)</div>
+            <h2 id="m">Mac laptop or computer</h2>
+          </div>
+        </div>
+
+        <p class="dl-summary">The same Science studio on a Mac. Choose the button that matches your chip: Apple menu, then About This Mac.</p>
+
+        <div class="meta" id="mac-arm64-meta">
+          <span class="meta-line">Checking the latest version…</span>
+        </div>
+
+        <a class="btn" id="mac-arm64-btn" href="#downloads" aria-disabled="true">
+          <span>Mac with Apple chip (M1 or newer)</span>
+        </a>
+
+        <div class="meta" id="mac-x64-meta">
+          <span class="meta-line">Checking the latest version…</span>
+        </div>
+
+        <a class="btn" id="mac-x64-btn" href="#downloads" aria-disabled="true">
+          <span>Mac with Intel chip</span>
+        </a>
+
+        <details>
+          <summary>
+            <span>How to install on a Mac</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <ol>
+            <li>Download the file for your chip and open it.</li>
+            <li>Drag the app into <b>Applications</b>, then open it. macOS will refuse the first time.</li>
+            <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>.</li>
+            <li>Enter your activation code. To update later, download the new version from this page.</li>
+          </ol>
+        </details>
+      </section>
     </div>
   </section>
 
@@ -1155,6 +1201,11 @@ fetch(RAW + 'windows.json', { cache: 'no-store' })
   .then(j => show('windows', 'Version ' + j.version, j))
   .catch(() => show('windows', '', null));
 
+fetch(RAW + 'mac.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(j => ['arm64', 'x64'].forEach(a => show('mac-' + a, 'Version ' + j.version, j[a])))
+  .catch(() => ['arm64', 'x64'].forEach(a => show('mac-' + a, '', null)));
+
 // Interactive Chemistry / Physics / Biology preview switcher in the hero lab stage
 (function () {
   const tabChem = document.getElementById('tab-chem');
@@ -1215,6 +1266,11 @@ fetch(RAW + 'windows.json', { cache: 'no-store' })
     const kicker = document.getElementById('android-kicker');
     if (card) card.classList.add('is-recommended');
     if (kicker) kicker.textContent = 'Recommended for this device · Mobile & Tablet (.apk)';
+  } else if (/Macintosh/i.test(ua) && !(navigator.maxTouchPoints > 1)) {
+    const card = document.getElementById('mac-card');
+    const kicker = document.getElementById('mac-kicker');
+    if (card) card.classList.add('is-recommended');
+    if (kicker) kicker.textContent = 'Recommended for this device · macOS 13 or newer (.dmg)';
   } else if (/Windows/i.test(ua)) {
     const card = document.getElementById('windows-card');
     const kicker = document.getElementById('windows-kicker');
