@@ -17,6 +17,19 @@ header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em}
 .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ffe17a,#d99b12);display:grid;place-items:center;color:#17120a;font-weight:800;font-size:17px;box-shadow:0 5px 20px #eab30835}
+.brand-copy{display:flex;flex-direction:column;gap:2px}.publisher{font:700 9px "DM Sans",sans-serif;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
+.science-motion{width:min(100%,470px);height:94px;margin:0 auto 13px;display:block;overflow:visible}
+.science-motion .orbit{transform-origin:210px 45px;animation:orbit-spin 12s linear infinite}
+.science-motion .dna-wave{animation:dna-drift 3.8s ease-in-out infinite alternate;transform-origin:370px 45px}
+.science-motion .chem-pulse{animation:chem-pulse 2.4s ease-in-out infinite}
+.science-motion .particle{animation:particle-glow 2.8s ease-in-out infinite alternate}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes dna-drift{to{transform:translateY(-4px) rotate(4deg)}}
+@keyframes chem-pulse{50%{transform:scale(1.09);opacity:.7}}
+@keyframes particle-glow{to{opacity:.35}}
+h1{text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.science-motion *{animation:none!important}}
+
 .nav-right{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #65d6a2}
 main{padding:36px 0 54px}
 .intro{text-align:center;max-width:720px;margin:0 auto 26px}
@@ -59,11 +72,34 @@ footer{border-top:1px solid var(--line);padding:19px 0 26px;color:var(--muted);f
 </head>
 <body>
 <header><div class="shell nav">
-<a class="brand" href="./"><span class="brand-mark" aria-hidden="true">U</span><span>THE ULTIMATE SCIENCE APP</span></a>
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true">U</span><span class="brand-copy"><span>THE ULTIMATE SCIENCE APP</span><span class="publisher">Published by A3 Educational Consult</span></span></a>
 <div class="nav-right"><span class="live-dot" aria-hidden="true"></span> Official download centre</div>
 </div></header>
 <main class="shell">
 <section class="intro">
+<div class="science-motion" role="img" aria-label="Animated illustration bringing Chemistry, Physics and Biology together">
+<svg viewBox="0 0 470 94" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="scienceGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE17A"/><stop offset="1" stop-color="#D99B12"/></linearGradient><linearGradient id="scienceBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7DD3FC"/><stop offset="1" stop-color="#3976C5"/></linearGradient><linearGradient id="scienceGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86EFAC"/><stop offset="1" stop-color="#16A36A"/></linearGradient></defs>
+<path d="M70 45H400" stroke="#FFFFFF" stroke-opacity=".12" stroke-dasharray="3 7"/>
+<g class="chem-pulse" transform-origin="70px 43px">
+<path d="M70 18 92 31V56L70 69 48 56V31L70 18Z" stroke="url(#scienceGold)" stroke-width="2"/>
+<path d="M70 18V43L92 56M70 43 48 56" stroke="#F4C430" stroke-opacity=".65" stroke-width="1.5"/>
+<circle cx="70" cy="18" r="5" fill="#FFE17A"/><circle cx="92" cy="31" r="5" fill="#F4C430"/><circle cx="92" cy="56" r="5" fill="#D99B12"/><circle cx="70" cy="69" r="5" fill="#FFE17A"/><circle cx="48" cy="56" r="5" fill="#F4C430"/><circle cx="48" cy="31" r="5" fill="#D99B12"/>
+</g>
+<g class="orbit">
+<ellipse cx="210" cy="45" rx="43" ry="16" stroke="url(#scienceBlue)" stroke-width="1.8"/>
+<ellipse cx="210" cy="45" rx="43" ry="16" transform="rotate(60 210 45)" stroke="#7DD3FC" stroke-opacity=".75" stroke-width="1.6"/>
+<ellipse cx="210" cy="45" rx="43" ry="16" transform="rotate(120 210 45)" stroke="#3976C5" stroke-opacity=".8" stroke-width="1.6"/>
+<circle cx="210" cy="45" r="7" fill="#7DD3FC"/><circle cx="253" cy="45" r="4" fill="#D9F2FF"/>
+</g>
+<g class="dna-wave">
+<path d="M350 14C395 27 350 62 395 77M395 14C350 27 395 62 350 77" stroke="url(#scienceGreen)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M358 19H387M354 31H391M354 45H391M354 59H391M358 72H387" stroke="#86EFAC" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="350" cy="14" r="4" fill="#86EFAC"/><circle cx="395" cy="77" r="4" fill="#16A36A"/>
+</g>
+<circle class="particle" cx="23" cy="45" r="3" fill="#F4C430"/><circle class="particle" cx="445" cy="45" r="3" fill="#86EFAC"/>
+</svg>
+</div>
 <div class="eyebrow">Learn anywhere · Even offline</div>
 <h1>Science without <span>limits.</span></h1>
 <p class="lead">Your complete Science learning studio for Chemistry, Physics and Biology. Choose your device to get the latest official release.</p>
