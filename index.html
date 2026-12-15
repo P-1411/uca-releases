@@ -228,7 +228,7 @@ function trackHit(eventName,extra){
  try{const body=JSON.stringify(Object.assign({event:eventName},extra||{}));if(navigator.sendBeacon&&navigator.sendBeacon('https://uca-inbox.lordevans39.workers.dev/dl/hit',new Blob([body],{type:'text/plain'})))return;fetch('https://uca-inbox.lordevans39.workers.dev/dl/hit',{method:'POST',body,keepalive:true,headers:{'content-type':'text/plain'}}).catch(()=>{})}catch(e){}
 }
 try{const ua=navigator.userAgent||'';if(!/bot|crawler|spider|headless/i.test(ua)&&sessionStorage.getItem('uca-dl-visited')!=='1'){sessionStorage.setItem('uca-dl-visited','1');const unique=localStorage.getItem('uca-dl-seen')!=='1';localStorage.setItem('uca-dl-seen','1');trackHit('visit',{unique})}}catch(e){}
-$('download').addEventListener('click',()=>{if($('download').getAttribute('aria-disabled')==='true')return;if(state.platform==='android'||state.platform==='windows')trackHit(state.platform)});
+$('download').addEventListener('click',()=>{if($('download').getAttribute('aria-disabled')==='true')return;if(state.platform==='android'||state.platform==='windows'||state.platform==='mac')trackHit(state.platform)});
 state.platform=detectPlatform();
 render();
 loadAll();
